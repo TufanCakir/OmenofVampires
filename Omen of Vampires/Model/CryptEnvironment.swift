@@ -88,10 +88,13 @@ enum CryptEnvironment {
                     at: [side * 0.88, 0.68, back],
                     material: trim
                 )
-            case .courtyard:
+            case .courtyard, .ruins:
                 for column in 0..<3 {
                     let x = side * (0.6 + Float(column) * (width / 2 - 0.6) / 3)
-                    let height: Float = column == 1 ? 2.2 : 1.35
+                    let heights: [Float] =
+                        level.layout == .ruins
+                        ? [0.7, 1.85, 1.1] : [1.35, 2.2, 1.35]
+                    let height = heights[column]
                     box(
                         in: room,
                         size: [0.52, height, 0.65],
@@ -104,6 +107,18 @@ enum CryptEnvironment {
                         at: [x, height, back],
                         material: trim
                     )
+                    if level.layout == .ruins {
+                        let thorn = ModelEntity(
+                            mesh: .generateCone(height: 0.62, radius: 0.2),
+                            materials: [trim]
+                        )
+                        thorn.position = [x, height + 0.37, back]
+                        thorn.orientation = simd_quatf(
+                            angle: side * 0.22,
+                            axis: [0, 0, 1]
+                        )
+                        room.addChild(thorn)
+                    }
                 }
             }
 
@@ -148,7 +163,7 @@ enum CryptEnvironment {
             room.addChild(torch)
         }
 
-        if level.layout == .courtyard {
+        if level.layout != .crypt {
             box(
                 in: room,
                 size: [width, 0.21, 0.75],

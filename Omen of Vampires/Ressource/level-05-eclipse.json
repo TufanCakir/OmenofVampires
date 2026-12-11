@@ -1,0 +1,105 @@
+{
+    "id": "eclipse",
+    "order": 5,
+    "title": "Der Hof der Finsternis",
+    "layout": "courtyard",
+    "width": 8,
+    "depth": 9.2,
+    "creditReward": 160,
+    "entrance": {
+        "x": 0,
+        "z": 3.9499999999999997
+    },
+    "relics": [
+        {
+            "x": -2.95,
+            "z": 2.1
+        },
+        {
+            "x": 2.8,
+            "z": 1.2
+        },
+        {
+            "x": -2.7,
+            "z": -1
+        },
+        {
+            "x": 2.5,
+            "z": -2.45
+        },
+        {
+            "x": 0.05,
+            "z": -3.85
+        }
+    ],
+    "fog": [
+        {
+            "x": -2.5,
+            "z": 1.6
+        },
+        {
+            "x": 2.35,
+            "z": 0.8
+        },
+        {
+            "x": -1.9,
+            "z": -1.6
+        },
+        {
+            "x": 0.1,
+            "z": -3.3
+        }
+    ],
+    "patrols": [
+        {
+            "center": {
+                "x": 0,
+                "z": 1.65
+            },
+            "radius": {
+                "x": 2.65,
+                "z": 0.65
+            },
+            "angle": 0,
+            "speed": 0.68,
+            "armor": "695691"
+        },
+        {
+            "center": {
+                "x": -0.5,
+                "z": -0.65
+            },
+            "radius": {
+                "x": 2.25,
+                "z": 0.78
+            },
+            "angle": 3.14,
+            "speed": 0.69,
+            "armor": "8554A2"
+        },
+        {
+            "center": {
+                "x": 0.25,
+                "z": -2.65
+            },
+            "radius": {
+                "x": 2.1,
+                "z": 0.55
+            },
+            "angle": 1.57,
+            "speed": 0.65,
+            "armor": "A16B98"
+        }
+    ],
+    "theme": {
+        "stone": "504654",
+        "skyTop": "100B1D",
+        "skyHorizon": "40284D",
+        "skyBottom": "080510",
+        "moonlight": "ECCAFF",
+        "flame": "EAA2FF",
+        "fog": "A999DA",
+        "relic": "F6A2F0",
+        "cloak": "684778"
+    }
+}

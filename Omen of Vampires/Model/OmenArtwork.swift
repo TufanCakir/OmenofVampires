@@ -17,7 +17,8 @@ enum OmenMotif: String, CaseIterable, Identifiable {
 
 struct OmenMark: View {
     var motif = OmenMotif.monogram
-    var accent = Color(red: 0.79, green: 0.20, blue: 0.33)
+    var accent = OmenIconDesign.defaultAccent
+    var iconDesign = OmenIconDesign.bundled
     var ink = Color(red: 0.075, green: 0.044, blue: 0.085)
 
     var body: some View {
@@ -33,7 +34,16 @@ struct OmenMark: View {
             }
 
             if motif == .monogram {
-                drawMonogram(in: context, point: point)
+                if let iconDesign {
+                    drawMonogram(iconDesign, in: context, point: point)
+                } else {
+                    context.draw(
+                        Text("O:V").font(
+                            .system(size: side * 0.42, weight: .black)
+                        ).foregroundStyle(accent),
+                        at: point(0.5, 0.5)
+                    )
+                }
                 return
             }
 
@@ -96,54 +106,38 @@ struct OmenMark: View {
     }
 
     private func drawMonogram(
+        _ design: OmenIconDesign,
         in context: GraphicsContext,
         point: (CGFloat, CGFloat) -> CGPoint
     ) {
-        func polygon(_ vertices: [(CGFloat, CGFloat)]) -> Path {
+        func polygon(_ vertices: [CGPoint]) -> Path {
             var path = Path()
-            path.addLines(vertices.map { point($0.0, $0.1) })
+            path.addLines(vertices)
             path.closeSubpath()
             return path
         }
 
-        // Cut the center out of the angular O so the backdrop shows through.
-        var letterO = polygon([
-            (0.18, 0.26), (0.35, 0.26), (0.43, 0.35), (0.43, 0.65),
-            (0.35, 0.74), (0.18, 0.74), (0.10, 0.65), (0.10, 0.35),
-        ])
-        letterO.addPath(
-            polygon([
-                (0.23, 0.36), (0.30, 0.36), (0.33, 0.40), (0.33, 0.60),
-                (0.30, 0.64), (0.23, 0.64), (0.20, 0.60), (0.20, 0.40),
-            ])
-        )
-
-        let letterV = polygon([
-            (0.55, 0.26), (0.66, 0.30), (0.73, 0.57),
-            (0.80, 0.30), (0.92, 0.26), (0.78, 0.70), (0.73, 0.78),
-            (0.68, 0.70),
-        ])
-        let letterFill = GraphicsContext.Shading.linearGradient(
+        var letterO = polygon(design.letterO.map { point($0.x, $0.y) })
+        letterO.addPath(polygon(design.holeO.map { point($0.x, $0.y) }))
+        let letterV = polygon(design.letterV.map { point($0.x, $0.y) })
+        let fill = GraphicsContext.Shading.linearGradient(
             Gradient(stops: [
-                .init(
-                    color: Color(red: 1, green: 0.94, blue: 0.89),
-                    location: 0
-                ),
-                .init(
-                    color: Color(red: 0.96, green: 0.82, blue: 0.78),
-                    location: 0.56
-                ),
+                .init(color: design.highlight.color, location: 0),
+                .init(color: design.midpoint.color, location: 0.56),
                 .init(color: accent, location: 1),
             ]),
             startPoint: point(0.5, 0.26),
             endPoint: point(0.5, 0.78)
         )
-        context.fill(letterO, with: letterFill, style: FillStyle(eoFill: true))
-        context.fill(letterV, with: letterFill)
+        context.fill(letterO, with: fill, style: FillStyle(eoFill: true))
+        context.fill(letterV, with: fill)
 
-        for y: CGFloat in [0.43, 0.57] {
+        for dot in design.dots {
             let diamond = polygon([
-                (0.50, y - 0.036), (0.535, y), (0.50, y + 0.036), (0.465, y),
+                point(dot.x, dot.y - design.dotRadiusY),
+                point(dot.x + design.dotRadiusX, dot.y),
+                point(dot.x, dot.y + design.dotRadiusY),
+                point(dot.x - design.dotRadiusX, dot.y),
             ])
             context.fill(diamond, with: .color(accent))
         }
@@ -155,8 +149,9 @@ struct OmenArtwork: View {
     var motif = OmenMotif.monogram
     var title = "Omen of Vampires"
     var subtitle = "Die Nacht gehört dir"
-    var accent = Color(red: 0.79, green: 0.20, blue: 0.33)
-    var background = Color(red: 0.079, green: 0.044, blue: 0.095)
+    var accent = OmenIconDesign.defaultAccent
+    var background = OmenIconDesign.defaultBackground
+    var iconDesign = OmenIconDesign.bundled
 
     var body: some View {
         GeometryReader { proxy in
@@ -172,8 +167,12 @@ struct OmenArtwork: View {
                 )
                 if poster {
                     VStack(spacing: width * 0.038) {
-                        OmenMark(motif: motif, accent: accent)
-                            .frame(width: width * 0.77, height: width * 0.77)
+                        OmenMark(
+                            motif: motif,
+                            accent: accent,
+                            iconDesign: iconDesign
+                        )
+                        .frame(width: width * 0.77, height: width * 0.77)
                         Text(title)
                             .font(
                                 .system(
@@ -203,8 +202,12 @@ struct OmenArtwork: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, width * 0.08)
                 } else {
-                    OmenMark(motif: motif, accent: accent)
-                        .padding(width * 0.10)
+                    OmenMark(
+                        motif: motif,
+                        accent: accent,
+                        iconDesign: iconDesign
+                    )
+                    .padding(width * 0.10)
                 }
             }
         }

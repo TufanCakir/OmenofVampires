@@ -1,0 +1,84 @@
+{
+    "id": "frost",
+    "order": 3,
+    "title": "Das Frostgewölbe",
+    "layout": "crypt",
+    "width": 7,
+    "depth": 8.2,
+    "creditReward": 110,
+    "entrance": {
+        "x": 0,
+        "z": 3.4499999999999997
+    },
+    "relics": [
+        {
+            "x": -2.4,
+            "z": 1.8
+        },
+        {
+            "x": 2.35,
+            "z": 0.3
+        },
+        {
+            "x": -1.85,
+            "z": -1.45
+        },
+        {
+            "x": 0.2,
+            "z": -3.3
+        }
+    ],
+    "fog": [
+        {
+            "x": -2.05,
+            "z": 1.15
+        },
+        {
+            "x": 1.8,
+            "z": -0.5
+        },
+        {
+            "x": -0.3,
+            "z": -2.8
+        }
+    ],
+    "patrols": [
+        {
+            "center": {
+                "x": 0,
+                "z": 1
+            },
+            "radius": {
+                "x": 2.1,
+                "z": 0.55
+            },
+            "angle": 0,
+            "speed": 0.57,
+            "armor": "608AAE"
+        },
+        {
+            "center": {
+                "x": -0.35,
+                "z": -1.45
+            },
+            "radius": {
+                "x": 1.8,
+                "z": 0.85
+            },
+            "angle": 3.14,
+            "speed": 0.55,
+            "armor": "4F7799"
+        }
+    ],
+    "theme": {
+        "stone": "3D5A69",
+        "skyTop": "071522",
+        "skyHorizon": "163C4E",
+        "skyBottom": "050D16",
+        "moonlight": "C0ECFF",
+        "flame": "5DD7FF",
+        "fog": "93D9F3",
+        "relic": "A4F5FF",
+        "cloak": "3D698F"
+    }
+}

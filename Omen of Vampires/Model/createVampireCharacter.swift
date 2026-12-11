@@ -9,8 +9,11 @@ import RealityKit
 import UIKit
 
 @MainActor
-func createVampireCharacter(cloakColor: UIColor? = nil) -> Entity {
-    let cloakColor = cloakColor ?? UIColor(gameHex: "780E2B")
+func createVampireCharacter(
+    cloakColor: UIColor? = nil,
+    character: VampireCharacter = .classic
+) -> Entity {
+    let cloakColor = cloakColor ?? UIColor(gameHex: character.cloak)
     let vampire = Entity()
     let torso = Entity()
     torso.name = VampireJoint.torso
@@ -227,7 +230,66 @@ func createVampireCharacter(cloakColor: UIColor? = nil) -> Entity {
         reverseMaterial: lining
     )
 
+    addCharacterDetails(character, to: torso)
     return vampire
+}
+
+@MainActor
+private func addCharacterDetails(
+    _ character: VampireCharacter,
+    to torso: Entity
+) {
+    switch character {
+    case .classic:
+        return
+    case .ash:
+        let ember = vampireMaterial(0.82, 0.33, 0.12)
+        for side: Float in [-1, 1] {
+            addFacetedVolume(
+                to: torso,
+                material: ember,
+                rings: [
+                    (side * 0.29, 1.10, 0, 0.10, 0.13),
+                    (side * 0.32, 1.20, 0, 0.12, 0.12),
+                    (side * 0.40, 1.36, -0.035, 0.015, 0.025),
+                ]
+            )
+        }
+    case .frost:
+        let ice = vampireMaterial(0.52, 0.76, 0.87)
+        addBox(
+            to: torso,
+            size: [0.19, 0.096, 0.04],
+            at: [0, 1.365, 0.139],
+            material: ice
+        )
+        addBox(
+            to: torso,
+            size: [0.14, 0.066, 0.06],
+            at: [0, 1.242, 0.099],
+            material: ice
+        )
+    case .eclipse:
+        let metal = vampireMaterial(0.77, 0.54, 0.30)
+        addFacetedVolume(
+            to: torso,
+            material: metal,
+            rings: [
+                (0, 1.49, -0.04, 0.139, 0.121),
+                (0, 1.56, -0.04, 0.142, 0.125),
+            ]
+        )
+        for x: Float in [-0.10, 0, 0.10] {
+            addFacetedVolume(
+                to: torso,
+                material: metal,
+                rings: [
+                    (x, 1.55, 0.057, 0.032, 0.026),
+                    (x * 1.19, x == 0 ? 1.73 : 1.68, 0.065, 0.006, 0.008),
+                ]
+            )
+        }
+    }
 }
 
 @MainActor

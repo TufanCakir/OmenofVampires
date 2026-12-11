@@ -12,6 +12,7 @@ struct MenuView: View {
         case play
         case levels
         case studio
+        case shop
         case level(String)
         case back
     }
@@ -21,6 +22,7 @@ struct MenuView: View {
     let play: () -> Void
     let openLevel: (String) -> Void
     let openStudio: () -> Void
+    let openShop: () -> Void
 
     @State private var selectedItem: Item?
     @State private var showingLevels = false
@@ -57,6 +59,7 @@ struct MenuView: View {
                             showingLevels = true
                         }
                         .disabled(levels.isEmpty)
+                        menuButton(.shop, label: Text("Shop"), action: openShop)
                         menuButton(
                             .studio,
                             label: Text("Artwork-Studio"),

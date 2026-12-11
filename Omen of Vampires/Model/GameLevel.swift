@@ -13,6 +13,7 @@ struct GameLevel: Decodable, Identifiable {
     enum Layout: String, Decodable {
         case crypt
         case courtyard
+        case ruins
     }
 
     struct Point: Decodable {
@@ -56,6 +57,7 @@ struct GameLevel: Decodable, Identifiable {
     let patrols: [Patrol]
     let theme: Theme
     let vampireModelAsset: String?
+    let creditReward: Int?
 
     static func load(from bundle: Bundle = .main) throws -> [GameLevel] {
         let urls =
@@ -76,7 +78,9 @@ struct GameLevel: Decodable, Identifiable {
     }
 
     private var isPlayable: Bool {
-        guard width >= 2, depth >= 2, !relics.isEmpty else { return false }
+        guard width >= 2, depth >= 2, !relics.isEmpty,
+            (0...1000).contains(creditReward ?? 80)
+        else { return false }
         let points = [entrance] + relics + fog
         return points.allSatisfy {
             abs($0.x) <= width / 2 - 0.35 && abs($0.z) <= depth / 2 - 0.35

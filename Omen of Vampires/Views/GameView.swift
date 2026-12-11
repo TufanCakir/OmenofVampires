@@ -10,6 +10,8 @@ import SwiftUI
 
 struct GameView: View {
     let level: GameLevel
+    let character: VampireCharacter
+    let completeLevel: () -> Void
     let nextLevel: (() -> Void)?
     let exit: () -> Void
 
@@ -46,10 +48,17 @@ struct GameView: View {
             }
             content.add(CryptEnvironment.make(for: level))
 
+            let imported =
+                character == .classic
+                ? await loadModel(named: level.vampireModelAsset) : nil
             let player =
-                await loadModel(named: level.vampireModelAsset)
+                imported
                 ?? createVampireCharacter(
-                    cloakColor: UIColor(gameHex: level.theme.cloak)
+                    cloakColor: UIColor(
+                        gameHex: character == .classic
+                            ? level.theme.cloak : character.cloak
+                    ),
+                    character: character
                 )
             player.position = level.entrance.position
             content.add(player)
@@ -161,7 +170,7 @@ struct GameView: View {
                     return
                 }
                 destinationRelic = nil
-                collected.insert(index)
+                collectRelic(index)
             }
         } update: { _ in
             aura?.light.intensity = sightActive && !won && !concealed ? 1800 : 0
@@ -332,7 +341,7 @@ struct GameView: View {
         let distance = simd_distance(start, destination)
         guard distance > 0.04 else {
             if let index {
-                collected.insert(index)
+                collectRelic(index)
             }
             return
         }
@@ -348,6 +357,12 @@ struct GameView: View {
             duration: Double(distance / 2.5),
             timingFunction: .linear
         )
+    }
+
+    private func collectRelic(_ index: Int) {
+        if collected.insert(index).inserted && won {
+            completeLevel()
+        }
     }
 
     private func restart() {

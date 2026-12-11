@@ -31,8 +31,8 @@ struct ArtworkStudioView: View {
     @State private var capture = StudioCapture()
     @State private var title = "Omen of Vampires"
     @State private var subtitle = "Die Nacht gehört dir"
-    @State private var accent = Color(red: 0.79, green: 0.20, blue: 0.33)
-    @State private var background = Color(red: 0.079, green: 0.044, blue: 0.095)
+    @State private var accent = OmenIconDesign.defaultAccent
+    @State private var background = OmenIconDesign.defaultBackground
     @State private var saving = false
     @State private var status: String?
 

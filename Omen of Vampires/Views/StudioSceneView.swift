@@ -42,6 +42,7 @@ struct StudioSceneView: UIViewRepresentable {
     let accent: UIColor
     let background: UIColor
     let rotation: Float
+    var shopCharacter: VampireCharacter? = nil
 
     final class Coordinator {
         var scene: StudioSceneView?
@@ -70,6 +71,7 @@ struct StudioSceneView: UIViewRepresentable {
             || previous?.usesEnvironment != usesEnvironment
             || previous?.accent != accent
             || previous?.background != background
+            || previous?.shopCharacter != shopCharacter
 
         if needsScene {
             capture.preparation?.cancel()
@@ -114,8 +116,13 @@ struct StudioSceneView: UIViewRepresentable {
             model = nil
         case .vampire:
             model =
-                await loadModel(named: level?.vampireModelAsset)
-                ?? createVampireCharacter(cloakColor: accent)
+                await loadModel(
+                    named: shopCharacter == nil ? level?.vampireModelAsset : nil
+                )
+                ?? createVampireCharacter(
+                    cloakColor: accent,
+                    character: shopCharacter ?? .classic
+                )
         case .guardian:
             let patrol = level?.patrols.first
             let imported = await loadModel(named: patrol?.modelAsset)

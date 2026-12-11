@@ -1,0 +1,97 @@
+{
+    "id": "ruins",
+    "order": 4,
+    "title": "Die Dornruinen",
+    "layout": "ruins",
+    "width": 7.5,
+    "depth": 8.6,
+    "creditReward": 130,
+    "entrance": {
+        "x": 0,
+        "z": 3.65
+    },
+    "relics": [
+        {
+            "x": -2.7,
+            "z": 1.85
+        },
+        {
+            "x": 2.45,
+            "z": 0.4
+        },
+        {
+            "x": 2.3,
+            "z": -2.45
+        },
+        {
+            "x": -0.9,
+            "z": -3.15
+        }
+    ],
+    "fog": [
+        {
+            "x": -2.25,
+            "z": 1.45
+        },
+        {
+            "x": 2.2,
+            "z": -0.1
+        },
+        {
+            "x": 0.3,
+            "z": -2.75
+        }
+    ],
+    "patrols": [
+        {
+            "center": {
+                "x": 0,
+                "z": 1.4
+            },
+            "radius": {
+                "x": 2.5,
+                "z": 0.58
+            },
+            "angle": 0,
+            "speed": 0.63,
+            "armor": "526C43"
+        },
+        {
+            "center": {
+                "x": -0.45,
+                "z": -0.75
+            },
+            "radius": {
+                "x": 2.15,
+                "z": 0.88
+            },
+            "angle": 3.14,
+            "speed": 0.68,
+            "armor": "667846"
+        },
+        {
+            "center": {
+                "x": 0.3,
+                "z": -2.7
+            },
+            "radius": {
+                "x": 1.5,
+                "z": 0.38
+            },
+            "angle": 1.57,
+            "speed": 0.54,
+            "armor": "779654"
+        }
+    ],
+    "theme": {
+        "stone": "454C41",
+        "skyTop": "0D1D18",
+        "skyHorizon": "254338",
+        "skyBottom": "09110B",
+        "moonlight": "C6E6BA",
+        "flame": "BCE763",
+        "fog": "8EBB9D",
+        "relic": "DAFF9C",
+        "cloak": "3B6754"
+    }
+}
