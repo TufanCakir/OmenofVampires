@@ -1,0 +1,92 @@
+{
+    "id": "courtyard",
+    "order": 2,
+    "title": "Der Aschenhof",
+    "layout": "courtyard",
+    "width": 7,
+    "depth": 8.4,
+    "entrance": {
+        "x": 0,
+        "z": 3.25
+    },
+    "relics": [
+        {
+            "x": -2.25,
+            "z": 1.2
+        },
+        {
+            "x": 2.35,
+            "z": -0.4
+        },
+        {
+            "x": 0,
+            "z": -3.2
+        }
+    ],
+    "fog": [
+        {
+            "x": -2,
+            "z": 1.15
+        },
+        {
+            "x": 2.1,
+            "z": -0.6
+        },
+        {
+            "x": 0,
+            "z": -3
+        }
+    ],
+    "patrols": [
+        {
+            "center": {
+                "x": -0.55,
+                "z": 1
+            },
+            "radius": {
+                "x": 1.6,
+                "z": 0.70
+            },
+            "angle": 0,
+            "speed": 0.60,
+            "armor": "94604A"
+        },
+        {
+            "center": {
+                "x": 0.25,
+                "z": -1.2
+            },
+            "radius": {
+                "x": 2.1,
+                "z": 0.80
+            },
+            "angle": 3.14,
+            "speed": 0.62,
+            "armor": "985C42"
+        },
+        {
+            "center": {
+                "x": 0,
+                "z": -2.8
+            },
+            "radius": {
+                "x": 1.3,
+                "z": 0.40
+            },
+            "angle": 1.57,
+            "speed": 0.50,
+            "armor": "B07948"
+        }
+    ],
+    "theme": {
+        "stone": "554139",
+        "skyTop": "160B17",
+        "skyHorizon": "572626",
+        "skyBottom": "10090E",
+        "moonlight": "FFC4A3",
+        "flame": "FFC35A",
+        "fog": "A39AC0",
+        "relic": "FFBC68",
+        "cloak": "51386C"
+    }
+}

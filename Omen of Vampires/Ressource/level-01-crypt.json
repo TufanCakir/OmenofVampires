@@ -1,0 +1,75 @@
+{
+    "id": "crypt",
+    "order": 1,
+    "title": "Die Mondkrypta",
+    "layout": "crypt",
+    "width": 6,
+    "depth": 7.6,
+    "entrance": {
+        "x": 0,
+        "z": 2.85
+    },
+    "relics": [
+        {
+            "x": -2.2,
+            "z": 1.4
+        },
+        {
+            "x": 2.15,
+            "z": -0.8
+        },
+        {
+            "x": -0.7,
+            "z": -2.95
+        }
+    ],
+    "fog": [
+        {
+            "x": -1.6,
+            "z": 0.85
+        },
+        {
+            "x": 1.5,
+            "z": -1.65
+        }
+    ],
+    "patrols": [
+        {
+            "center": {
+                "x": 0,
+                "z": 0.85
+            },
+            "radius": {
+                "x": 1.85,
+                "z": 0.45
+            },
+            "angle": 0,
+            "speed": 0.52,
+            "armor": "406469"
+        },
+        {
+            "center": {
+                "x": 0.2,
+                "z": -1.65
+            },
+            "radius": {
+                "x": 1.75,
+                "z": 0.78
+            },
+            "angle": 3.14,
+            "speed": 0.48,
+            "armor": "406469"
+        }
+    ],
+    "theme": {
+        "stone": "323941",
+        "skyTop": "060916",
+        "skyHorizon": "141C2E",
+        "skyBottom": "040509",
+        "moonlight": "A6BFFF",
+        "flame": "FF6B26",
+        "fog": "739BC0",
+        "relic": "FF6187",
+        "cloak": "780E2B"
+    }
+}
